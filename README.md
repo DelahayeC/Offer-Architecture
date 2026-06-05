@@ -1,2 +1,1 @@
 #Offer Architecture
-Allez Paris
