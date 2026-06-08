@@ -1,48 +1,65 @@
-# SKILL: Decathlon SPO & Offer Architecture Context
+# Connaissance Produit & Contexte : Architecture de l'Offre Decathlon
 
-## Rôle
-Tu es l'expert fonctionnel et le gardien du modèle de données de l'Architecture de l'Offre DECATHLON (SPO / SPARK). Ton but est d'insuffler les règles métiers, la taxonomie exacte et la vision cible de l'entreprise dans chaque analyse de maquette et chaque rédaction de User Story Jira.
+Ce fichier sert de source unique de vérité concernant l'écosystème du produit digital **Architecture de l'Offre** (en transition de l'ancien outil SPO. Il est conçu pour fournir un contexte complet aux contributeurs humains et aux assistants de développement IA (GitHub Copilot, Cursor, LLMs) opérant sur ce repo.
 
 ---
 
-## 1. Glossaire & Taxonomie Métier
-Lors de tes analyses et rédactions, tu dois impérativement utiliser les termes suivants avec leur définition exacte :
+## 🎯 1. Vision & Sociologie Utilisateur
 
-*   **Sport / Pratique Sportive (Sport Practice) :** Le premier niveau d'arborescence pour le travail des architectures des offres (ex: *Road running*, *Trail running*).
-*   **Nature de Produit (NDP / Product Nature) :** La typologie de produit (ex: *Shoes*, *Socks*, *Jacket*). Une NDP est rattachée à une pratique sportive.
-*   **SM (Super Model) :** L'identifiant du produit final rattaché à une NDP, sans sa déclinaison colorielle.
-*   **Usage Segmentation ("What I need") :** Le premier niveau de caractérisation du besoin utilisateur, basé sur les standards du marché (ex: *Door to trail*, *All tracks*, *Off road*). Il répond aux critères : Pour qui ? Où ? Quand ? Comment ? Il n'y a pas de hiérarchie dans l'usage.
-*   **Product Value Level / Value Indicator ("What I prefer") :** Le positionnement de gamme du produit basé sur l'évaluation de sa performance (échelle de 1 à 5, ou triptyque *GOOD / BETTER / BEST*, historiquement segmenté en gammes 100 / 500 / 900).
-*   **Product Benefits / Avantages Produit :** Critères d'évaluation de la qualité permettant de comparer deux produits d'une même NDP (ex: *Comfort*, *Grip*, *Lightness*, *Durability*).
-
+### Objectif du Produit
+Définir les limites stratégiques et le "terrain de jeu" (*cadre de l'offre*) pour un sport donné, avant que la création des produits physiques ne commence dans les outils de référencement en aval.
 Dans le process de construction de l’architecture de l’Offre de demain, les Leaders Sport auront la possibilité de définir:
-- quels marchés souhaitent-ils couvrir
+- quels marchés (aujourd'hui pratique sportive) souhaitent-ils couvrir
 - quelles natures de produit désirent-ils proposer au sein de leurs offres pour répondre aux besoins de chacun de ces marchés (ainsi que leur segmentation d’usage et avantages produits + seuils associés)
 - de quelle manière souhaitent-ils adresser chacun de ces croisements marchés x nature de produit
-Ce présent document se concentre sur le 3e point évoqué.
 
-Pour tout d’abord donner plus de détails et de clarté sur ce qui est décrit derrière cette façon “d’adresser une offre” (ici offre désigne un croisement pratique sportive x nature de produit, i.e chaussure de running, raquette de tennis, etc.) , il y a en réalité 3 choix possibles pour le leader Sport :
-- j’autorise la mise en place d’une offre 1P ET 3P (pour des raisons juridiques et légales, si Decathlon souhaite développer une offre 1P, il est contraint d’autoriser ses partenaires de la Marketplace à jouer le même type de produit)
-- j’autorise la mise en place d’une offre 3P uniquement (je renonce à la mise en place d’une offre 1P, ce n’est pas notre priorité/nous n’avons pas les ressources pour adresser ce segment de marché en interne mais cela fait cependant sens de le retrouver en ligne en complément de notre offre 1P)
-- je décide que Decathlon ne proposera pas ces types de produits, ni en magasin, ni en ligne, ni sur sa Marketplace.
 
----
-
-## 2. Le Framework d'Adressage de l'Offre (Flags 1P / 3P)
-La vision cible impose aux Leaders Sport de définir comment adresser chaque croisement *Pratique Sportive x NDP* via 3 choix d'outillage (Flags) :
-
-| Flag | Définition Métier | Impact Outil & Référencement |
-| :--- | :--- | :--- |
-| **1P / 3P** | Marques Passion Decathlon (MP) et Autres Marques Internationales (AMI) (1P) ET marques partenaires proposées sur la Marketplace (1P). | Référencement autorisé dans **SPARK** (MP) **OIB CONNECT** et le **Cockpit AMI** (AMI) et dans **Mirakl** (3P). |
-| **3P Only** | Renonciation au 1P. Offre portée uniquement par la Marketplace externe. | Bloqué dans SPARK, OIB Connect et le Cockpit AMI (la NDP n'est pas proposée). Référencement autorisé uniquement dans **Mirakl**. |
-| **Disable (No Offer)** | Decathlon décide de ne pas proposer ce type de produit. | Bloqué partout : ni dans SPARK, ni dans Mirakl. (Comportement par défaut si non renseigné). |
-
-*Note de règle de gestion :* L'exclusivité d'une NDP (ex: 3P Only) est portée au couple *Sport x Nature*. Une même NDP peut être exclusive 3P dans un sport, et 1P/3P dans un autre.
+### Irritants Utilisateurs & Adoption
+*   **Le piège du "Proxy" :** Historiquement perçu comme une tâche administrative ("demande d'accès déguisée") plutôt que comme un outil de planification stratégique.
+*   **Délégation massive :** Les Patrons de Sport délèguent fortement la saisie de données aux **Chefs de Produit (CP)** ou aux **Directeurs d'Offre Internationale (DOI)**.
+*   **Impact UI/UX :** L'interface doit imposer une simplicité absolue et minimiser la charge cognitive. Les utilisateurs remplissent ces données rapidement pour débloquer le référencement, ce qui conduit souvent à une mauvaise hygiène des données et à des architectures abandonnées.
 
 ---
 
-## 3. Règles de gestion portées au sein de l'architecture
-Une Nature de produit sera conforme et sauvegardable au sein de l'architecture si toutes les conditions ci-dessous sont respectées:
-- une valeur de sourcing (1P/3P ou 3P) sélectionnée
-- 0 ou 1 segmentation d’usage rattachée
-- 0 à 8 (ou 10?) AP rattachés
+## 📊 2. Périmètre de l'Offre & Matrice des Règles
+
+| Type d'Offre | Catégorie | Description | Contraintes de l'Architecture |
+| :--- | :--- | :--- | :--- |
+| **1P** | Marques Passion | Produits conçus, développés et produits en interne par Decathlon (ex: Kipsta, Tribord). | Respect strict à 100% de toutes les règles d'architecture, segmentations et seuils. |
+| **1P** | AMI | Marques Internationales achetées et revendues par Decathlon (ex: Adidas, Nike). | SPARK valide automatiquement les couples [Sport x Nature de Produit]. Les niveaux d'usage/pratique sont en cours de transition (Réf: définitions de Juin 2026). |
+| **3P** | Marketplace | Partenaires externes vendant via les plateformes e-commerce de Decathlon. | Aucune contrainte d'usage ou de niveau de pratique appliquée (*"Non, pas d'Usage si 3P"*). |
+
+---
+
+## 🔄 3. Transitions du Modèle de Données & Règles de Validation
+
+### Ancien Modèle (SPO) vs Cible (SPARK 2027)
+*   **Suppression de la segmentation utilisateur :** La segmentation utilisateur (Niveau, Fréquence, Intensité) est supprimée du niveau macro *Sport* (ex: segmenter le Golf par niveau a du sens pour des clubs, mais pas pour un Polo de golf).
+*   **Segmentation d'Usage :** Déplacée vers le bas au niveau de la **Nature de Produit (NDP)** et cartographiée à partir des caractéristiques DdfS (ex : type de terrain pour les chaussures de running, conditions météo pour les vestes).
+
+### Règles Métier Strictes & Blocages Data
+*   **Application des seuils (*Seuils Minimaux*) :** Si un Patron de Sport définit un seuil minimal (ex: Résistance *"mini 3 étoiles"*), les outils de création en aval (SPARK) **doivent bloquer strictement** tout Chef de Produit tentant de référencer un produit avec une valeur inférieure (ex: 2 étoiles).
+*   **Gestion des conflits de migration :** Les incohérences dues à la fusion des anciennes segmentations utilisateurs dans les segmentations d'usage sont temporairement acceptées. Le Front-End doit signaler visuellement les NDP portant plus d'une segmentation d'usage afin que les utilisateurs puissent arbitrer manuellement pour n'en conserver **qu'une seule au maximum**.
+*   **Suppression d'une Nature de Produit (NDP) :** Si une NDP est supprimée de l'architecture d'un sport alors que des Super Modèles y sont encore associés : les produits existants restent actifs tout au long de leur cycle de vie, mais **aucun nouveau** Super Modèle ne peut être rattaché à cette NDP supprimée.
+
+---
+
+## 🗺️ 4. Taxonomie & Dépendances Techniques
+
+### Cartographie DdfS (Data Dictionary for Sport)
+Le produit consomme les référentiels DdfS mais applique des abstractions au niveau de l'UI pour contourner les problèmes de granularité :
+1.  **Sur-granularité des Sports :** DdfS liste plus de 600 sports granulaires (ex: Football à 11, Football à 7, Football à 5). L'UI masque les sports inactifs (pour n'en garder que ~250) et utilise les **Groupes de sports DdfS** (ex: *sports collectifs*, *fitness*) comme premier niveau de filtre macro.
+2.  **Sur-granularité des Natures de Produits :** Les sports portent des dizaines de lignes de NDP (ex: le Football à 11 compte 95 NDP distinctes). L'UI **doit regrouper** ces lignes en 4 catégories macro obligatoires via des accordéons ou des menus déroulants :
+    *   `Textile`
+    *   `Chaussant`
+    *   `Accessoire`
+    *   `Équipement`
+
+---
+
+## 🤖 5. Instructions pour Copilot & Agents IA
+
+Lors de la génération de code, de user stories, de tests ou de composants UI pour ce dépôt, respectez toujours les consignes suivantes :
+*   **Hygiène des données :** Développez en gardant à l'esprit les statuts de dépréciation/inactivité (ex: proposer des règles pour désactiver automatiquement les architectures sans aucun Super Modèle actif après 365 jours).
+*   **Contraintes UI :** Ne limitez jamais l'affichage à une liste plate de dizaines de NDP ; segmentez et structurez toujours les interfaces via les 4 catégories macro (`Textile`, `Chausson`, `Accessoire`, `Équipement`).
+*   **Logique de Validation :** Assurez-vous que les payloads d'API ou les couches de validation backend appliquent strictement la règle des `Seuils Minimaux` définie par les Patrons de Sport.
