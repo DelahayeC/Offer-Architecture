@@ -104,11 +104,14 @@ Pour chaque écran, produire un tableau de correspondance prêt à intégrer :
 Application des règles ci-dessus à l'écran fourni en wireframe :
 
 - **H1 :** `Configuration du profil` / `Profile configuration`
-- **Intro :** « Définir les sports et pratiques couverts par votre périmètre avant de démarrer le référencement. » / "Define the sports and practices covered by your perimeter before starting product referencing."
-- **Carte – titre :** `Ajouter un sport` / `Add a sport`
-- **Carte – description :** « Ajouter une pratique sportive à votre périmètre. » / "Add a sport practice to your perimeter."
-- **Champ 1 – label :** `Famille de sport` / `Sport family`
-- **Champ 1 – placeholder :** `Rechercher une famille de sport` / `Search a sport family`
-- **Champ 2 – label (requis) :** `Pratique sportive *` / `Sport practice *`
-- **Champ 2 – placeholder :** `Rechercher une pratique sportive` / `Search a sport practice`
-- **CTA :** `Enregistrer la configuration` / `Save configuration`
+- **Intro :** « Définissez les sports et les marchés dont vous avez la responsabilité avant de commencer à configurer vos architectures d'offre. Ils seront automatiquement chargés lors de votre prochaine connexion.. » / "Define the sports & markets under your responsibility before you begin configuring your offer architectures. They will be automatically loaded the next time you log in."
+- **Carte – titre :** `Ajouter un sport & marché` / `Add a sport & market`
+- **Carte – description :** « Ajoutez un sport & marché à votre périmètre. Pour faciliter votre recherche, vous pouvez appliquer un premier filtre en fonction des groupes de sport & marché. » / "Add a sport & market to your perimeter. To make your search easier, you can apply an initial filter based on sport & market groups."
+- **Champ 1 – label :** `Goupe de sport & marché` / `Sport & market group`
+- **Champ 1 – placeholder :** `Sélectionner un groupe de sport & marché` / `Select a sport & market group`
+- **Champ 2 – label (requis) :** `Sport & marché *` / `Sport & market *`
+- **Champ 2 – placeholder :** `Sélectionner un sport & marché` / `Select a sport & market`
+- **CTA :** `	
+Sauvegarder ma configuration` / `Save my configuration`
+- **Toaster :** `	
+Votre profil a été créé avec succès !` / `Your profile has been successfully set up!`
