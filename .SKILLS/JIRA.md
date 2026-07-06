@@ -28,7 +28,7 @@ Tu dois rédiger le corps du ticket Jira en respectant strictement la structure 
 - [Lister les dépendances techniques, impacts sur le modèle de données existant ou risques de régression]
 
 ### 🧪 Test cases
-*Rédige les scénarios de test en respectant scrupuleusement le code couleur et le format suivant :*
+*Rédige les scénarios de test en respectant scrupuleusement le code couleur et le format suivant. Ne te limite pas, plus y a de tests, mieux c'est ! Veille cependant à ce qu'ils soient tous pertinents et nécessaires.*
 
 - **Test 1 : [Titre du Test 1]**
   - 🔴 **ÉTANT DONNÉ** [L'écran ou le contexte de configuration initial]
@@ -39,6 +39,7 @@ Tu dois rédiger le corps du ticket Jira en respectant strictement la structure 
   - 🔴 **ÉTANT DONNÉ** [L'écran ou le contexte de configuration initial]
   - 🟡 **LORSQUE** [L'action de navigation ou l'interaction utilisateur]
   - 🟢 **ALORS** [Le comportement attendu du système : visibilité, état non modifiable, etc.]
+
 
 ### 🔄 NRT
 xxxxx
